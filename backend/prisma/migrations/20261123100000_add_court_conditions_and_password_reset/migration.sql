@@ -1,0 +1,10 @@
+-- P2: Court Condition Reporting & User Password Reset
+ALTER TABLE "User"
+  ADD COLUMN IF NOT EXISTS "resetCodeHash" TEXT,
+  ADD COLUMN IF NOT EXISTS "resetCodeExpiresAt" TIMESTAMP(3);
+
+ALTER TABLE "Court"
+  ADD COLUMN IF NOT EXISTS "hasLighting" BOOLEAN NOT NULL DEFAULT false,
+  ADD COLUMN IF NOT EXISTS "hasNets" BOOLEAN NOT NULL DEFAULT true,
+  ADD COLUMN IF NOT EXISTS "surfaceQuality" INTEGER NOT NULL DEFAULT 4,
+  ADD COLUMN IF NOT EXISTS "conditionUpdatedAt" TIMESTAMP(3);
