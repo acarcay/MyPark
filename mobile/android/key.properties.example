@@ -1,0 +1,7 @@
+# Copy this file to mobile/android/key.properties (gitignored) before building Google Play release (.aab)
+# Generate keystore:
+# keytool -genkey -v -keystore ~/myparkzone-upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=upload
+storeFile=/absolute/path/to/myparkzone-upload-keystore.jks
