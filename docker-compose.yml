@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: hoopzone-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: hoopzone
+      POSTGRES_PASSWORD: hoopzone_pass
+      POSTGRES_DB: hoopzone_db
+    volumes:
+      - hoopzone_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hoopzone -d hoopzone_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  hoopzone_pgdata:
