@@ -196,6 +196,7 @@ class _CreateMatchBottomSheetState
                 const SizedBox(height: 14),
                 DropdownButtonFormField<String>(
                   initialValue: _selectedTeamId,
+                  isExpanded: true,
                   dropdownColor: AppColors.surfaceElevated,
                   decoration: const InputDecoration(
                     labelText: 'Host Squad / Solo Entry',
@@ -205,13 +206,19 @@ class _CreateMatchBottomSheetState
                     ..._captainTeams.map(
                       (team) => DropdownMenuItem<String>(
                         value: team['id'] as String,
-                        child: Text('${team['name']} [${team['tag']}]'),
+                        child: Text(
+                          '${team['name']} [${team['tag']}]',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ),
                     DropdownMenuItem<String>(
                       value: _soloEntryValue,
                       child: Text(
                         'SOLO / PICKUP HOST (@${user?.username ?? 'baller'})',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],

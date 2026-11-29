@@ -110,12 +110,12 @@ async function main() {
   });
 
   const courtsData = [
-    // --- ISTANBUL (Anadolu Yakası) ---
+    // --- ISTANBUL (Anadolu Yakası Sahil Şeridi - OSM Gerçek Saha Merkezleri) ---
     {
       name: 'Yoğurtçu Parkı Sahaları',
       description: 'Kadıköy Yoğurtçu Parkı içi ikonik sokak basketbolu sahaları, akşam ışıklandırmalı.',
-      latitude: 40.9852,
-      longitude: 29.0332,
+      latitude: 40.984717,
+      longitude: 29.033561,
       hoopCount: 4,
       surfaceType: SurfaceType.TARTAN,
       isVerified: true,
@@ -124,8 +124,8 @@ async function main() {
     {
       name: 'Moda Sahil Basketbol Sahası',
       description: 'Deniz kenarında 3v3 ve 5v5 akşam maçlarının vazgeçilmezi.',
-      latitude: 40.9806,
-      longitude: 29.0268,
+      latitude: 40.980384,
+      longitude: 29.030040,
       hoopCount: 2,
       surfaceType: SurfaceType.ASPHALT,
       isVerified: true,
@@ -134,8 +134,8 @@ async function main() {
     {
       name: 'Kalamış Atatürk Parkı',
       description: 'Geniş tartan zeminli, çoklu potalı popüler Kadıköy kompleksi.',
-      latitude: 40.9776,
-      longitude: 29.0405,
+      latitude: 40.986296,
+      longitude: 29.037951,
       hoopCount: 6,
       surfaceType: SurfaceType.TARTAN,
       isVerified: true,
@@ -144,8 +144,8 @@ async function main() {
     {
       name: 'Caddebostan Sahil Sahaları',
       description: 'Bağdat Caddesi sahil şeridinde yüksek tempolu akşam maçları.',
-      latitude: 40.9658,
-      longitude: 29.0645,
+      latitude: 40.963343,
+      longitude: 29.063724,
       hoopCount: 4,
       surfaceType: SurfaceType.TARTAN,
       isVerified: true,
@@ -164,8 +164,8 @@ async function main() {
     {
       name: 'Bostancı Sahil Parkı',
       description: 'Bostancı iskelesi yakınında tam saha ve 3v3 potalar.',
-      latitude: 40.9542,
-      longitude: 29.0955,
+      latitude: 40.953454,
+      longitude: 29.089454,
       hoopCount: 4,
       surfaceType: SurfaceType.ASPHALT,
       isVerified: true,
@@ -174,8 +174,8 @@ async function main() {
     {
       name: 'Maltepe Orhangazi Şehir Parkı',
       description: 'Sahil dolgu alanında çoklu potalı dev basketbol kompleksi.',
-      latitude: 40.9248,
-      longitude: 29.1255,
+      latitude: 40.927343,
+      longitude: 29.136841,
       hoopCount: 8,
       surfaceType: SurfaceType.TARTAN,
       isVerified: true,
@@ -282,12 +282,12 @@ async function main() {
       isVerified: true,
       createdById: captainOne.id,
     },
-    // --- IZMIR (Karşıyaka, Bornova, Konak, Göztepe, Buca) ---
+    // --- IZMIR (Sahil Şeridi & Merkez - OSM Gerçek Saha Merkezleri) ---
     {
       name: 'Bostanlı Sahil Basketbol',
       description: 'Karşıyaka Bostanlı sahilinde İzmir sokak basketbolunun kalbi.',
-      latitude: 38.4552,
-      longitude: 27.0955,
+      latitude: 38.453871,
+      longitude: 27.107289,
       hoopCount: 6,
       surfaceType: SurfaceType.TARTAN,
       isVerified: true,
@@ -306,8 +306,8 @@ async function main() {
     {
       name: 'Karşıyaka Alaybey Sahil',
       description: 'Karşıyaka iskele hattında akşamları yoğun 3v3 maçlar.',
-      latitude: 38.4568,
-      longitude: 27.1235,
+      latitude: 38.45500,
+      longitude: 27.12850,
       hoopCount: 2,
       surfaceType: SurfaceType.ASPHALT,
       isVerified: true,
@@ -316,8 +316,8 @@ async function main() {
     {
       name: 'Bayraklı Sahil Rekreasyon',
       description: 'Körfez manzaralı, yeni nesil tartan zeminli basketbol sahaları.',
-      latitude: 38.4622,
-      longitude: 27.1605,
+      latitude: 38.461930,
+      longitude: 27.163519,
       hoopCount: 4,
       surfaceType: SurfaceType.TARTAN,
       isVerified: true,
@@ -326,8 +326,8 @@ async function main() {
     {
       name: 'Alsancak Kültürpark',
       description: 'İzmir merkezde ağaçlar altında gölgelikli tam saha basketbol alanı.',
-      latitude: 38.4278,
-      longitude: 27.1436,
+      latitude: 38.429819,
+      longitude: 27.140007,
       hoopCount: 4,
       surfaceType: SurfaceType.ASPHALT,
       isVerified: true,
@@ -336,8 +336,8 @@ async function main() {
     {
       name: 'Güzelyalı / Göztepe Sahil',
       description: 'Göztepe sahil şeridinde gün batımında yüksek tempolu maçlar.',
-      latitude: 38.3998,
-      longitude: 27.0828,
+      latitude: 38.397334,
+      longitude: 27.093191,
       hoopCount: 4,
       surfaceType: SurfaceType.TARTAN,
       isVerified: true,
@@ -346,8 +346,8 @@ async function main() {
     {
       name: 'İnciraltı Kent Ormanı Sahaları',
       description: 'Hafta sonu turnuvalarının ve kalabalık 5v5 runs maçlarının adresi.',
-      latitude: 38.4048,
-      longitude: 27.0365,
+      latitude: 38.40804,
+      longitude: 27.06375,
       hoopCount: 6,
       surfaceType: SurfaceType.TARTAN,
       isVerified: true,
@@ -400,27 +400,6 @@ async function main() {
       latitude: 39.8926,
       longitude: 32.8519,
       hoopCount: 2,
-      surfaceType: SurfaceType.ASPHALT,
-      isVerified: true,
-      createdById: captainTwo.id,
-    },
-    // --- IZMIR ---
-    {
-      name: 'Bostanlı Sahil Basketbol',
-      description: 'Karşıyaka Bostanlı sahilinde deniz esintili ikonik sahalar.',
-      latitude: 38.4529,
-      longitude: 27.0942,
-      hoopCount: 6,
-      surfaceType: SurfaceType.TARTAN,
-      isVerified: true,
-      createdById: captainOne.id,
-    },
-    {
-      name: 'Alsancak Kültürpark',
-      description: 'İzmir merkezde gölgelikli tam saha basketbol alanı.',
-      latitude: 38.4278,
-      longitude: 27.1436,
-      hoopCount: 4,
       surfaceType: SurfaceType.ASPHALT,
       isVerified: true,
       createdById: captainTwo.id,
@@ -554,7 +533,7 @@ async function main() {
           status: MatchStatus.OPEN,
         },
         {
-          courtId: createdCourts[16].id, // Alice Marble SF
+          courtId: (createdCourts.find((c) => c.name === 'Alice Marble Courts') ?? createdCourts[0]).id, // Alice Marble SF
           hostTeamId: teamAlpha.id,
           format: MatchFormat.THREE_V_THREE,
           scheduledAt: tomorrow,

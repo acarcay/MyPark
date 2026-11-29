@@ -11,7 +11,6 @@ import '../../../core/theme/app_theme.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../data/courts_repository.dart';
 import '../domain/court_models.dart';
-import 'widgets/add_court_sheet.dart';
 import 'widgets/court_bottom_sheet.dart';
 import 'widgets/court_marker_generator.dart';
 
@@ -39,7 +38,6 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   double? _lastFetchedLng;
 
   bool _isLoadingCourts = false;
-  bool _isDropPinMode = false;
   String? _mapError;
   _CourtFilter _activeFilter = _CourtFilter.all;
   List<CourtSummary> _courts = const [];
@@ -305,37 +303,6 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     await _fetchNearbyCourts(lat, lng);
   }
 
-  Future<void> _confirmDropPinAndCreateCourt() async {
-    final cameraState = await _mapboxMap?.getCameraState();
-    final lat = cameraState?.center.coordinates.lat.toDouble() ?? _currentLat;
-    final lng = cameraState?.center.coordinates.lng.toDouble() ?? _currentLng;
-
-    if (!mounted) return;
-
-    final createdCourt = await showModalBottomSheet<CourtSummary>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.surface,
-      builder: (_) => AddCourtSheet(
-        latitude: lat,
-        longitude: lng,
-      ),
-    );
-
-    if (createdCourt != null) {
-      setState(() => _isDropPinMode = false);
-      await _fetchNearbyCourts(lat, lng);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: AppColors.success,
-            content: Text('Court "${createdCourt.name}" added to the map!'),
-          ),
-        );
-      }
-    }
-  }
-
   Widget _buildFilterChip({
     required String label,
     required _CourtFilter filter,
@@ -385,7 +352,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final hotCourts = visibleCourts.take(8).toList();
     // With Scaffold(extendBody: true), MediaQuery.padding.bottom already includes the floating nav bar height.
     final navTopEdge = MediaQuery.of(context).padding.bottom;
-    final hasCarousel = !_isDropPinMode && hotCourts.isNotEmpty;
+    final hasCarousel = hotCourts.isNotEmpty;
 
     return Scaffold(
       body: Stack(
@@ -613,44 +580,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             ),
           ),
 
-          // 3. Center Crosshair Pin when in Drop-Pin Mode
-          if (_isDropPinMode)
-            IgnorePointer(
-              child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AppColors.primary),
-                      ),
-                      child: Text(
-                        s.panMapPrompt,
-                        style: textTheme.bodySmall?.copyWith(
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    const Icon(
-                      Icons.location_on,
-                      size: 46,
-                      color: AppColors.primary,
-                    ),
-                    const SizedBox(height: 36),
-                  ],
-                ),
-              ),
-            ),
-
-          // 4. Action Row (GPS + Add Court) — smoothly sits right above carousel or nav bar
+          // 3. Action Row (GPS) — smoothly sits right above carousel or nav bar
           AnimatedPositioned(
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOutCubic,
@@ -658,56 +588,15 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             right: 16,
             bottom: hasCarousel ? navTopEdge + 106 : navTopEdge + 10,
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                if (!_isDropPinMode)
-                  FloatingActionButton.small(
-                    heroTag: 'recenter_gps_fab',
-                    backgroundColor: AppColors.surface.withValues(alpha: 0.92),
-                    foregroundColor: AppColors.secondary,
-                    onPressed: _initUserLocation,
-                    child: const Icon(Icons.my_location),
-                  )
-                else
-                  const SizedBox.shrink(),
-                if (_isDropPinMode)
-                  Flexible(
-                    child: Wrap(
-                      spacing: 10,
-                      runSpacing: 8,
-                      alignment: WrapAlignment.end,
-                      children: [
-                        FloatingActionButton.extended(
-                          heroTag: 'cancel_pin_fab',
-                          backgroundColor: AppColors.surfaceElevated,
-                          foregroundColor: AppColors.textSecondary,
-                          onPressed: () =>
-                              setState(() => _isDropPinMode = false),
-                          label: Text(s.cancel),
-                        ),
-                        FloatingActionButton.extended(
-                          heroTag: 'confirm_pin_fab',
-                          backgroundColor: AppColors.primary,
-                          foregroundColor: AppColors.textPrimary,
-                          onPressed: _confirmDropPinAndCreateCourt,
-                          icon: const Icon(Icons.check),
-                          label: Text(s.confirmPin),
-                        ),
-                      ],
-                    ),
-                  )
-                else
-                  FloatingActionButton.extended(
-                    heroTag: 'drop_court_pin_fab',
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: AppColors.textPrimary,
-                    onPressed: () {
-                      HapticFeedback.lightImpact();
-                      setState(() => _isDropPinMode = true);
-                    },
-                    icon: const Icon(Icons.add_location_alt_outlined),
-                    label: Text(s.addCourt),
-                  ),
+                FloatingActionButton.small(
+                  heroTag: 'recenter_gps_fab',
+                  backgroundColor: AppColors.surface.withValues(alpha: 0.92),
+                  foregroundColor: AppColors.secondary,
+                  onPressed: _initUserLocation,
+                  child: const Icon(Icons.my_location),
+                ),
               ],
             ),
           ),

@@ -4,14 +4,12 @@ import { validate } from '../../middlewares/validate.middleware';
 import {
   checkIn,
   checkOut,
-  create,
   getCourt,
   getNearbyCourts,
   patchConditions,
 } from './courts.controller';
 import {
   courtIdParamSchema,
-  createCourtSchema,
   nearbyCourtsQuerySchema,
   updateCourtConditionsSchema,
 } from './courts.schema';
@@ -19,7 +17,6 @@ import {
 const router = Router();
 
 router.get('/nearby', validate({ query: nearbyCourtsQuerySchema }), getNearbyCourts);
-router.post('/', authenticate, validate({ body: createCourtSchema }), create);
 router.get('/:courtId', validate({ params: courtIdParamSchema }), getCourt);
 router.post(
   '/:courtId/check-in',
